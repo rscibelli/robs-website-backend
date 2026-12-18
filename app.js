@@ -73,6 +73,7 @@ app.get('/api/local-llm', async (req, res) => {
   const prompt = 'Write a concise, friendly greeting for visitors to my website.';
 
   try {
+    console.log('trying to hit local llm')
     const response = await generateResponse(prompt);
     res.json({ response });
   } catch (err) {
