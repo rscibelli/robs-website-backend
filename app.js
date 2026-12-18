@@ -5,6 +5,7 @@ import cors from "cors";
 import express from 'express';
 import cron from "node-cron";
 import { getLatestRunData } from './dbCalls.js';
+import { generateResponse } from './localLLMService.js';
 import dotenv from "dotenv";
 
 dotenv.config();
@@ -66,6 +67,17 @@ app.get('/get-golf-data', async (req, res) => {
     } catch (err) {
         res.status(500).json({ error: 'Failed to fetch golf data', details: err.message });
     }
+});
+
+app.get('/api/local-llm', async (req, res) => {
+  const prompt = 'Write a concise, friendly greeting for visitors to my website.';
+
+  try {
+    const response = await generateResponse(prompt);
+    res.json({ response });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to get response from local LLM', details: err.message });
+  }
 });
 
 app.get('/api/get-tee-times', async (req, res) => {
