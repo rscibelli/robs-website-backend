@@ -26,6 +26,8 @@ async function generateResponse(prompt, options = {}) {
 
     if (!response.ok) {
         const error = await response.text();
+        console.error(`Local model error (${response.status}): ${error}`);
+        console.log('Local model error response body:', error);
         throw new Error(`Local model error (${response.status}): ${error}`);
     }
 
